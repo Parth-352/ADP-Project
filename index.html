@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmDirect — Fresh From Maharashtra Farms To Your Door</title>
+  <meta name="description" content="FarmDirect connects Maharashtra farmers directly with buyers. Browse fresh produce, get fair prices, and support local agriculture.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- ======= HERO SECTION ======= -->
+  <section class="hero-section" id="hero">
+    <!-- Slideshow Background -->
+    <div class="hero-slideshow">
+      <div class="hero-slide active" style="background-image: url('assets/images/slide1.png')"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/slide2.png')"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/slide3.png')"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/slide4.png')"></div>
+    </div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-orb hero-orb--1"></div>
+    <div class="hero-orb hero-orb--2"></div>
+    <div class="hero-orb hero-orb--3"></div>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-content">
+          <div class="hero-badge">
+            <i class="bi bi-patch-check-fill"></i>
+            <span data-en="Maharashtra's #1 Farm Marketplace" data-mr="महाराष्ट्राचे #१ शेती बाजार">Maharashtra's #1 Farm Marketplace</span>
+          </div>
+          <h1 class="hero-title" data-en="Fresh From <span class='highlight'>Farm</span> To Your Door" data-mr="ताजे शेतातून <span class='highlight'>थेट</span> तुमच्या दारी">
+            Fresh From <span class="highlight">Farm</span> To Your Door
+          </h1>
+          <p class="hero-description" data-en="Connecting Maharashtra's farmers directly with hotels, wholesalers, and consumers. No middlemen, fair prices, farm-fresh quality." data-mr="महाराष्ट्रातील शेतकऱ्यांना थेट हॉटेल्स, घाऊक विक्रेते आणि ग्राहकांशी जोडत आहोत. कोणताही मध्यस्थ नाही, योग्य किंमत, शेतातून ताजे.">
+            Connecting Maharashtra's farmers directly with hotels, wholesalers, and consumers. No middlemen, fair prices, farm-fresh quality.
+          </p>
+          <div class="hero-buttons">
+            <a href="browse.html" class="btn-accent" data-en="Browse Produce" data-mr="उत्पादने पहा">
+              <i class="bi bi-grid-3x3-gap-fill"></i> Browse Produce
+            </a>
+            <a href="#how-it-works" class="btn-hero-outline" data-en="How It Works" data-mr="कसे कार्य करते">
+              <i class="bi bi-play-circle"></i> How It Works
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-number">2,500+</div>
+              <div class="hero-stat-label" data-en="Farmers" data-mr="शेतकरी">Farmers</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-number">18</div>
+              <div class="hero-stat-label" data-en="Districts" data-mr="जिल्हे">Districts</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-number">₹4.2Cr</div>
+              <div class="hero-stat-label" data-en="GMV Monthly" data-mr="मासिक GMV">GMV Monthly</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 hero-illustration">
+          <div class="hero-image-wrapper">
+            <img src="assets/images/hero-farm.png" alt="Maharashtra farmer with fresh produce">
+            <div class="hero-float-card card-1">
+              <div class="float-icon green"><i class="bi bi-truck"></i></div>
+              <div class="float-text">
+                <h6>Fresh Delivery</h6>
+                <p>Within 24 hours</p>
+              </div>
+            </div>
+            <div class="hero-float-card card-2">
+              <div class="float-icon orange"><i class="bi bi-shield-check"></i></div>
+              <div class="float-text">
+                <h6>Quality Graded</h6>
+                <p>Grade A Certified</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= LIVE PRICE TICKER ======= -->
+  <section class="ticker-section">
+    <div class="ticker-wrap">
+      <div class="ticker-label"><i class="bi bi-graph-up-arrow"></i> Live Mandi Rates</div>
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-item"><span class="ticker-name">Tomato</span> <span class="ticker-price">₹32/kg</span> <span class="ticker-change up">▲ 5%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Onion</span> <span class="ticker-price">₹28/kg</span> <span class="ticker-change down">▼ 2%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Rice</span> <span class="ticker-price">₹85/kg</span> <span class="ticker-change up">▲ 1%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Wheat</span> <span class="ticker-price">₹38/kg</span> <span class="ticker-change up">▲ 3%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Sugarcane</span> <span class="ticker-price">₹320/q</span> <span class="ticker-change down">▼ 1%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Mango</span> <span class="ticker-price">₹120/kg</span> <span class="ticker-change up">▲ 8%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Potato</span> <span class="ticker-price">₹22/kg</span> <span class="ticker-change down">▼ 4%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Grapes</span> <span class="ticker-price">₹65/kg</span> <span class="ticker-change up">▲ 6%</span></div>
+        <!-- Duplicate for seamless scroll -->
+        <div class="ticker-item"><span class="ticker-name">Tomato</span> <span class="ticker-price">₹32/kg</span> <span class="ticker-change up">▲ 5%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Onion</span> <span class="ticker-price">₹28/kg</span> <span class="ticker-change down">▼ 2%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Rice</span> <span class="ticker-price">₹85/kg</span> <span class="ticker-change up">▲ 1%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Wheat</span> <span class="ticker-price">₹38/kg</span> <span class="ticker-change up">▲ 3%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Sugarcane</span> <span class="ticker-price">₹320/q</span> <span class="ticker-change down">▼ 1%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Mango</span> <span class="ticker-price">₹120/kg</span> <span class="ticker-change up">▲ 8%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Potato</span> <span class="ticker-price">₹22/kg</span> <span class="ticker-change down">▼ 4%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Grapes</span> <span class="ticker-price">₹65/kg</span> <span class="ticker-change up">▲ 6%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CATEGORIES ======= -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title fade-up" data-en="Explore Categories" data-mr="श्रेणी शोधा">Explore Categories</h2>
+        <p class="section-subtitle fade-up" data-en="Fresh produce across every category from Maharashtra farms" data-mr="महाराष्ट्रातील शेतांमधून प्रत्येक श्रेणीतील ताजी उत्पादने">Fresh produce across every category from Maharashtra farms</p>
+      </div>
+      <div class="cat-grid">
+        <a href="browse.html" class="cat-card fade-up">
+          <div class="cat-icon green"><i class="bi bi-flower1"></i></div>
+          <h6>Vegetables</h6>
+          <span>120+ listings</span>
+        </a>
+        <a href="browse.html" class="cat-card fade-up">
+          <div class="cat-icon orange"><i class="bi bi-tree"></i></div>
+          <h6>Fruits</h6>
+          <span>85+ listings</span>
+        </a>
+        <a href="browse.html" class="cat-card fade-up">
+          <div class="cat-icon green"><i class="bi bi-moisture"></i></div>
+          <h6>Grains & Cereals</h6>
+          <span>60+ listings</span>
+        </a>
+        <a href="browse.html" class="cat-card fade-up">
+          <div class="cat-icon red"><i class="bi bi-cup-hot"></i></div>
+          <h6>Spices</h6>
+          <span>40+ listings</span>
+        </a>
+        <a href="browse.html" class="cat-card fade-up">
+          <div class="cat-icon orange"><i class="bi bi-droplet-half"></i></div>
+          <h6>Dairy & Oils</h6>
+          <span>30+ listings</span>
+        </a>
+        <a href="browse.html" class="cat-card fade-up">
+          <div class="cat-icon green"><i class="bi bi-leaf"></i></div>
+          <h6>Organic</h6>
+          <span>75+ listings</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= HOW IT WORKS ======= -->
+  <section class="how-it-works section-padding" id="how-it-works">
+    <div class="container text-center">
+      <h2 class="section-title fade-up" data-en="How FarmDirect Works" data-mr="FarmDirect कसे कार्य करते">How FarmDirect Works</h2>
+      <p class="section-subtitle fade-up" data-en="From farm to table in three simple steps" data-mr="तीन सोप्या चरणांमध्ये शेतातून ताटात">From farm to table in three simple steps</p>
+      <div class="row g-4">
+        <div class="col-md-4 fade-up">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h5 data-en="Farmers List Produce" data-mr="शेतकरी उत्पादने सूचीबद्ध करतात">Farmers List Produce</h5>
+            <p data-en="Farmers upload their fresh harvest with photos, grade, quantity, and price — directly from their farm." data-mr="शेतकरी त्यांचे ताजे पीक फोटो, ग्रेड, प्रमाण आणि किंमतीसह अपलोड करतात.">Farmers upload their fresh harvest with photos, grade, quantity, and price — directly from their farm.</p>
+            <div class="step-connector d-none d-md-block"></div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h5 data-en="Buyers Browse & Order" data-mr="खरेदीदार शोधतात आणि ऑर्डर करतात">Buyers Browse & Order</h5>
+            <p data-en="Hotels, wholesalers, and consumers browse listings, compare prices across districts, and place orders." data-mr="हॉटेल्स, घाऊक विक्रेते आणि ग्राहक सूची पाहतात, किंमतींची तुलना करतात आणि ऑर्डर देतात.">Hotels, wholesalers, and consumers browse listings, compare prices across districts, and place orders.</p>
+            <div class="step-connector d-none d-md-block"></div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h5 data-en="Secure Payment & Delivery" data-mr="सुरक्षित पेमेंट आणि डिलिव्हरी">Secure Payment & Delivery</h5>
+            <p data-en="Payment is held in escrow until delivery is confirmed. Farmers get paid within T+1 via UPI." data-mr="डिलिव्हरी पुष्टी होईपर्यंत पेमेंट एस्क्रोमध्ये ठेवले जाते. शेतकऱ्यांना UPI द्वारे T+1 मध्ये पैसे मिळतात.">Payment is held in escrow until delivery is confirmed. Farmers get paid within T+1 via UPI.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FEATURED PRODUCE ======= -->
+  <section class="featured-produce section-padding" id="featured">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title fade-up" data-en="Featured Produce" data-mr="वैशिष्ट्यीकृत उत्पादने">Featured Produce</h2>
+        <p class="section-subtitle fade-up" data-en="Fresh picks from farms across Maharashtra" data-mr="महाराष्ट्रातील शेतांमधून ताजे उत्पादने">Fresh picks from farms across Maharashtra</p>
+      </div>
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="produce-card">
+            <div class="produce-card-img">
+              <img src="assets/images/tomatoes.png" alt="Fresh Tomatoes">
+              <span class="produce-badge badge-organic"><i class="bi bi-leaf"></i> Organic</span>
+            </div>
+            <div class="produce-card-body">
+              <h5>Fresh Tomatoes</h5>
+              <p class="produce-farm"><i class="bi bi-geo-alt"></i> Nashik, Maharashtra</p>
+              <div class="produce-meta">
+                <span class="produce-price">₹32 <span>/kg</span></span>
+                <span class="produce-qty">500 kg available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="produce-card">
+            <div class="produce-card-img">
+              <img src="assets/images/onions.png" alt="Nashik Red Onions">
+              <span class="produce-badge badge-grade-a"><i class="bi bi-star-fill"></i> Grade A</span>
+            </div>
+            <div class="produce-card-body">
+              <h5>Red Onions</h5>
+              <p class="produce-farm"><i class="bi bi-geo-alt"></i> Lasalgaon, Nashik</p>
+              <div class="produce-meta">
+                <span class="produce-price">₹28 <span>/kg</span></span>
+                <span class="produce-qty">1,200 kg available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="produce-card">
+            <div class="produce-card-img">
+              <img src="assets/images/rice.png" alt="Basmati Rice">
+              <span class="produce-badge badge-grade-a"><i class="bi bi-star-fill"></i> Grade A</span>
+            </div>
+            <div class="produce-card-body">
+              <h5>Basmati Rice</h5>
+              <p class="produce-farm"><i class="bi bi-geo-alt"></i> Kolhapur, Maharashtra</p>
+              <div class="produce-meta">
+                <span class="produce-price">₹85 <span>/kg</span></span>
+                <span class="produce-qty">800 kg available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="produce-card">
+            <div class="produce-card-img">
+              <img src="assets/images/wheat.png" alt="Golden Wheat">
+              <span class="produce-badge badge-organic"><i class="bi bi-leaf"></i> Organic</span>
+            </div>
+            <div class="produce-card-body">
+              <h5>Golden Wheat</h5>
+              <p class="produce-farm"><i class="bi bi-geo-alt"></i> Solapur, Maharashtra</p>
+              <div class="produce-meta">
+                <span class="produce-price">₹38 <span>/kg</span></span>
+                <span class="produce-qty">2,000 kg available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="produce-card">
+            <div class="produce-card-img">
+              <img src="assets/images/sugarcane.png" alt="Sugarcane">
+              <span class="produce-badge badge-grade-a"><i class="bi bi-star-fill"></i> Grade A</span>
+            </div>
+            <div class="produce-card-body">
+              <h5>Sugarcane</h5>
+              <p class="produce-farm"><i class="bi bi-geo-alt"></i> Pune, Maharashtra</p>
+              <div class="produce-meta">
+                <span class="produce-price">₹320 <span>/quintal</span></span>
+                <span class="produce-qty">50 tonnes available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="produce-card">
+            <div class="produce-card-img">
+              <img src="assets/images/hero-farm.png" alt="Mixed Vegetables">
+              <span class="produce-badge badge-organic"><i class="bi bi-leaf"></i> Organic</span>
+            </div>
+            <div class="produce-card-body">
+              <h5>Mixed Vegetables</h5>
+              <p class="produce-farm"><i class="bi bi-geo-alt"></i> Satara, Maharashtra</p>
+              <div class="produce-meta">
+                <span class="produce-price">₹45 <span>/kg</span></span>
+                <span class="produce-qty">300 kg available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5 fade-up">
+        <a href="browse.html" class="btn-farm" data-en="View All Produce" data-mr="सर्व उत्पादने पहा"><i class="bi bi-arrow-right"></i> View All Produce</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WHY FARMDIRECT ======= -->
+  <section class="why-section section-padding" id="why">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title fade-up" data-en="Why Choose FarmDirect?" data-mr="FarmDirect का निवडावे?">Why Choose FarmDirect?</h2>
+        <p class="section-subtitle fade-up" data-en="Built for Maharashtra's agricultural ecosystem" data-mr="महाराष्ट्राच्या कृषी परिसंस्थेसाठी बनवलेले">Built for Maharashtra's agricultural ecosystem</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="benefit-card">
+            <div class="benefit-icon green"><i class="bi bi-currency-rupee"></i></div>
+            <h5 data-en="Fair Prices" data-mr="योग्य किंमत">Fair Prices</h5>
+            <p data-en="No commission agents or middlemen. Farmers earn 20-30% more than mandi prices." data-mr="कोणतेही दलाल किंवा मध्यस्थ नाहीत. शेतकरी मंडी किंमतीपेक्षा 20-30% अधिक कमावतात.">No commission agents or middlemen. Farmers earn 20-30% more than mandi prices.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="benefit-card">
+            <div class="benefit-icon orange"><i class="bi bi-shield-check"></i></div>
+            <h5 data-en="Quality Graded" data-mr="गुणवत्ता श्रेणीबद्ध">Quality Graded</h5>
+            <p data-en="Every listing is graded A, B, or C with photos. Know exactly what you're buying." data-mr="प्रत्येक सूचीला A, B, किंवा C श्रेणी दिली जाते. तुम्ही काय खरेदी करत आहात ते नक्की जाणा.">Every listing is graded A, B, or C with photos. Know exactly what you're buying.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="benefit-card">
+            <div class="benefit-icon green"><i class="bi bi-phone"></i></div>
+            <h5 data-en="Marathi First" data-mr="मराठी प्रथम">Marathi First</h5>
+            <p data-en="Full Marathi language support. Designed for farmers who prefer their native language." data-mr="पूर्ण मराठी भाषा समर्थन. मातृभाषेत काम करणाऱ्या शेतकऱ्यांसाठी बनवलेले.">Full Marathi language support. Designed for farmers who prefer their native language.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="benefit-card">
+            <div class="benefit-icon orange"><i class="bi bi-wallet2"></i></div>
+            <h5 data-en="Escrow Payments" data-mr="एस्क्रो पेमेंट">Escrow Payments</h5>
+            <p data-en="Payments are held securely until delivery is confirmed. No risk for either party." data-mr="डिलिव्हरी पुष्टी होईपर्यंत पेमेंट सुरक्षितपणे ठेवले जाते. कोणत्याही पक्षाला धोका नाही.">Payments are held securely until delivery is confirmed. No risk for either party.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="benefit-card">
+            <div class="benefit-icon green"><i class="bi bi-arrow-repeat"></i></div>
+            <h5 data-en="Standing Orders" data-mr="स्थायी ऑर्डर">Standing Orders</h5>
+            <p data-en="Set up recurring weekly or monthly orders. Hotels love the predictability." data-mr="साप्ताहिक किंवा मासिक आवर्ती ऑर्डर सेट करा. हॉटेल्सना हे आवडते.">Set up recurring weekly or monthly orders. Hotels love the predictability.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="benefit-card">
+            <div class="benefit-icon orange"><i class="bi bi-truck"></i></div>
+            <h5 data-en="24hr Delivery" data-mr="२४ तास डिलिव्हरी">24hr Delivery</h5>
+            <p data-en="Produce delivered within 24 hours of harvest. Maximum freshness guaranteed." data-mr="पिकाच्या कापणीनंतर 24 तासांच्या आत उत्पादन वितरित केले जाते.">Produce delivered within 24 hours of harvest. Maximum freshness guaranteed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= TESTIMONIALS ======= -->
+  <section class="testimonials-section section-padding" id="testimonials">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title fade-up" style="color: #fff;" data-en="What Farmers Say" data-mr="शेतकरी काय म्हणतात">What Farmers Say</h2>
+        <p class="section-subtitle fade-up" style="color: rgba(255,255,255,0.6);" data-en="Real stories from real farmers across Maharashtra" data-mr="महाराष्ट्रातील शेतकऱ्यांच्या खऱ्या कथा">Real stories from real farmers across Maharashtra</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 fade-up">
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p class="testimonial-text">"FarmDirect changed my life. I used to sell tomatoes at ₹18/kg through the mandi agent. Now I get ₹32/kg directly from hotel buyers in Pune."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RK</div>
+              <div class="testimonial-info">
+                <h6>Ramesh Kale</h6>
+                <p>Tomato Farmer, Nashik</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p class="testimonial-text">"The standing order feature is amazing. My hotel gets fresh vegetables every week without me having to reorder. Consistent quality from the same farmer."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">SP</div>
+              <div class="testimonial-info">
+                <h6>Sunita Patil</h6>
+                <p>Hotel Owner, Pune</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+            <p class="testimonial-text">"मला मराठीत ॲप वापरता येतं हे खूप छान आहे. माझे ऊस आणि कांदे आता थेट मुंबईला जातात. पैसे लगेच UPI वर येतात."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">BJ</div>
+              <div class="testimonial-info">
+                <h6>Balaji Jadhav</h6>
+                <p>Sugarcane Farmer, Kolhapur</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= STATS ======= -->
+  <section class="stats-section section-padding" id="stats">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3 fade-up">
+          <div class="stat-item">
+            <div class="stat-number" data-en="2,500+" data-mr="२,५००+">2,500+</div>
+            <div class="stat-label" data-en="Registered Farmers" data-mr="नोंदणीकृत शेतकरी">Registered Farmers</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="stat-item">
+            <div class="stat-number" data-en="18" data-mr="१८">18</div>
+            <div class="stat-label" data-en="Districts Covered" data-mr="जिल्हे समाविष्ट">Districts Covered</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="stat-item">
+            <div class="stat-number" data-en="15,000+" data-mr="१५,०००+">15,000+</div>
+            <div class="stat-label" data-en="Orders Completed" data-mr="पूर्ण झालेल्या ऑर्डर">Orders Completed</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="stat-item">
+            <div class="stat-number" data-en="₹4.2 Cr" data-mr="₹४.२ कोटी">₹4.2 Cr</div>
+            <div class="stat-label" data-en="Monthly GMV" data-mr="मासिक GMV">Monthly GMV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA ======= -->
+  <section class="cta-section section-padding" id="cta">
+    <div class="container">
+      <div class="cta-box fade-up">
+        <h2 data-en="Ready to Go Direct?" data-mr="थेट जाण्यास तयार आहात?">Ready to Go Direct?</h2>
+        <p data-en="Join thousands of Maharashtra farmers and buyers who are already trading directly. No middlemen, better prices, fresher produce." data-mr="हजारो महाराष्ट्रातील शेतकरी आणि खरेदीदारांसोबत सामील व्हा जे आधीपासूनच थेट व्यापार करत आहेत.">Join thousands of Maharashtra farmers and buyers who are already trading directly. No middlemen, better prices, fresher produce.</p>
+        <a href="login.html" class="btn-accent" data-en="Get Started Free" data-mr="मोफत सुरू करा"><i class="bi bi-rocket-takeoff"></i> Get Started Free</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" fill="#F4A020"/><path d="M18 8c-2 4-6 6-6 11a6 6 0 0012 0c0-5-4-7-6-11z" fill="#1B6B3A"/></svg>
+            FarmDirect
+          </div>
+          <p class="footer-desc" data-en="Connecting Maharashtra's farmers directly with buyers. Fresh produce, fair prices, no middlemen." data-mr="महाराष्ट्रातील शेतकऱ्यांना थेट खरेदीदारांशी जोडत आहोत. ताजे उत्पादन, योग्य किंमत, मध्यस्थ नाही.">Connecting Maharashtra's farmers directly with buyers. Fresh produce, fair prices, no middlemen.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5 data-en="Platform" data-mr="प्लॅटफॉर्म">Platform</h5>
+          <ul class="footer-links">
+            <li><a href="browse.html" data-en="Browse Produce" data-mr="उत्पादने पहा">Browse Produce</a></li>
+            <li><a href="farmer-dashboard.html" data-en="Farmer Dashboard" data-mr="शेतकरी डॅशबोर्ड">Farmer Dashboard</a></li>
+            <li><a href="buyer-dashboard.html" data-en="Buyer Dashboard" data-mr="खरेदीदार डॅशबोर्ड">Buyer Dashboard</a></li>
+            <li><a href="login.html" data-en="Login / Sign Up" data-mr="लॉगिन / नोंदणी">Login / Sign Up</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5 data-en="Resources" data-mr="संसाधने">Resources</h5>
+          <ul class="footer-links">
+            <li><a href="#" data-en="How It Works" data-mr="कसे कार्य करते">How It Works</a></li>
+            <li><a href="#" data-en="Pricing" data-mr="किंमत">Pricing</a></li>
+            <li><a href="#" data-en="FAQ" data-mr="वारंवार विचारले जाणारे प्रश्न">FAQ</a></li>
+            <li><a href="#" data-en="Contact Us" data-mr="आमच्याशी संपर्क साधा">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5 data-en="Districts We Serve" data-mr="आम्ही सेवा देतो ते जिल्हे">Districts We Serve</h5>
+          <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.8;">Nashik · Pune · Kolhapur · Solapur · Satara · Sangli · Ahmednagar · Aurangabad · Nagpur · Amravati · Jalgaon · Dhule · Latur · Osmanabad · Beed · Buldhana · Wardha · Yavatmal</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 FarmDirect. Made with <i class="bi bi-heart-fill" style="color: #F4A020;"></i> for Maharashtra's Farmers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Google Translate API -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,mr',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Command Center — FarmDirect</title>
+  <meta name="description" content="Manage your procurement, compare suppliers, track orders, and handle invoices — all from your FarmDirect buyer command center.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/buyer.css">
+</head>
+<body class="dashboard-body buyer-page">
+  <div id="navbar-placeholder"></div>
+
+  <!-- ======= SIDEBAR ======= -->
+  <aside class="dashboard-sidebar buyer-sidebar" id="sidebar">
+    <div class="buyer-menu-head">
+      <button class="sidebar-close d-lg-none" id="sidebarClose"><i class="bi bi-x-lg"></i></button>
+      <div class="buyer-profile-mini">
+        <div class="user-avatar buyer-avatar">AS</div>
+        <div class="user-info">
+          <h6>Anil Sharma</h6>
+          <p><span id="buyerRoleBadge">Hotel</span> Buyer</p>
+        </div>
+      </div>
+      <select class="form-select form-select-sm buyer-role-select w-100" id="buyerRoleSelect" aria-label="Preview buyer role">
+        <option value="hotel">Hotel procurement</option>
+        <option value="restaurant">Restaurant kitchen</option>
+        <option value="wholesaler">Wholesale bulk</option>
+        <option value="consumer">Home consumer</option>
+      </select>
+    </div>
+
+    <nav class="buyer-menu">
+      <span class="buyer-menu-label">Buy</span>
+      <a href="buyer-dashboard.html" class="buyer-menu-item active"><i class="bi bi-command"></i><span>Command Center</span></a>
+      <a href="browse.html" class="buyer-menu-item"><i class="bi bi-search"></i><span>Discover Produce</span></a>
+      <a href="#supplierBoard" class="buyer-menu-item"><i class="bi bi-columns-gap"></i><span>Compare Suppliers</span></a>
+
+      <span class="buyer-menu-label">Operate</span>
+      <a href="buyer-orders.html" class="buyer-menu-item"><i class="bi bi-truck"></i><span>Order Pipeline</span><b>2</b></a>
+      <a href="#draftCart" class="buyer-menu-item"><i class="bi bi-basket"></i><span>Draft Cart</span><b id="cartCountBadge">3</b></a>
+      <a href="#standingOrders" class="buyer-menu-item buyer-nav-standing"><i class="bi bi-repeat"></i><span>Standing Orders</span></a>
+
+      <span class="buyer-menu-label">Account</span>
+      <a href="buyer-invoices.html" class="buyer-menu-item"><i class="bi bi-receipt-cutoff"></i><span>Invoices &amp; GST</span></a>
+      <a href="buyer-profile.html" class="buyer-menu-item"><i class="bi bi-person-gear"></i><span>Profile &amp; Settings</span></a>
+    </nav>
+
+    <div class="buyer-menu-footer">
+      <div class="buyer-route-card">
+        <span>Next delivery window</span>
+        <strong>Tomorrow, 6:00-8:00 AM</strong>
+        <small>BKC kitchen gate</small>
+      </div>
+      <a href="index.html" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ======= MAIN CONTENT ======= -->
+  <main class="dashboard-main buyer-main">
+    <header class="dashboard-header buyer-header">
+      <button class="sidebar-toggler d-lg-none" id="sidebarToggle"><i class="bi bi-list"></i></button>
+      <div>
+        <h4 class="mb-0 page-title">Procurement Command Center</h4>
+        <small class="text-muted" id="todayDate">Monday, 27 Apr 2026</small>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline-success btn-sm" id="quickReorderBtn"><i class="bi bi-arrow-repeat"></i> Reorder</button>
+        <a href="browse.html" class="btn btn-accent btn-sm"><i class="bi bi-plus-lg"></i> New Purchase</a>
+      </div>
+    </header>
+
+    <div class="dashboard-content buyer-command">
+
+      <!-- ===== HERO STRIP ===== -->
+      <section class="buyer-hero-strip mb-4">
+        <div class="buyer-hero-strip__left">
+          <span class="buyer-kicker"><i class="bi bi-broadcast"></i> Live demand board</span>
+          <h1 id="buyerGreeting">Good Morning, Anil</h1>
+          <p>Plan today's procurement, compare farmer quotes, and keep invoices ready from one screen.</p>
+          <div class="buyer-hero-tags">
+            <span class="buyer-hero-tag"><i class="bi bi-shield-check"></i> Verified Farmers</span>
+            <span class="buyer-hero-tag"><i class="bi bi-clock-history"></i> 24hr Delivery</span>
+            <span class="buyer-hero-tag"><i class="bi bi-wallet2"></i> Escrow Protected</span>
+          </div>
+        </div>
+        <div class="buyer-search-card">
+          <label for="buyerDemandSearch"><i class="bi bi-lightning-charge-fill"></i> Need something fast?</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input class="form-control" id="buyerDemandSearch" placeholder="Search crop, farmer, district">
+            <button class="btn btn-farm" id="buyerDemandBtn">Find</button>
+          </div>
+          <div class="quick-demand-chips">
+            <button data-demand="Onion 50kg"><i class="bi bi-plus-circle"></i> Onion 50kg</button>
+            <button data-demand="Tomato 30kg"><i class="bi bi-plus-circle"></i> Tomato 30kg</button>
+            <button data-demand="Organic rice"><i class="bi bi-plus-circle"></i> Organic rice</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== METRIC CARDS ===== -->
+      <div class="buyer-metric-grid mb-4">
+        <div class="buyer-metric buyer-metric--orders">
+          <div class="buyer-metric__icon"><i class="bi bi-box-seam"></i></div>
+          <div class="buyer-metric__content">
+            <span>Active Orders</span>
+            <strong>5</strong>
+            <small><i class="bi bi-arrow-up-short"></i> 2 arrive today</small>
+          </div>
+        </div>
+        <div class="buyer-metric buyer-metric--spend">
+          <div class="buyer-metric__icon"><i class="bi bi-currency-rupee"></i></div>
+          <div class="buyer-metric__content">
+            <span>Month Spend</span>
+            <strong>₹38,200</strong>
+            <small><i class="bi bi-graph-up"></i> 72% of budget</small>
+          </div>
+        </div>
+        <div class="buyer-metric buyer-metric--fulfilment">
+          <div class="buyer-metric__icon"><i class="bi bi-check2-all"></i></div>
+          <div class="buyer-metric__content">
+            <span>Avg Fulfilment</span>
+            <strong>96%</strong>
+            <small><i class="bi bi-arrow-up-short"></i> Last 30 days</small>
+          </div>
+        </div>
+        <div class="buyer-metric buyer-metric--invoice">
+          <div class="buyer-metric__icon"><i class="bi bi-receipt"></i></div>
+          <div class="buyer-metric__content">
+            <span>Invoice Ready</span>
+            <strong>8</strong>
+            <small><i class="bi bi-cash-stack"></i> ₹3,420 GST credit</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUPPLIER COMPARISON + DRAFT CART ===== -->
+      <div class="buyer-workspace-grid mb-4">
+        <section class="dashboard-card buyer-board" id="supplierBoard">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+              <h5 class="mb-0"><i class="bi bi-bar-chart-line me-2"></i>Supplier Comparison</h5>
+              <small class="text-muted">Choose by price, rating, distance, and delivery promise</small>
+            </div>
+            <select class="form-select form-select-sm w-auto" id="supplierCropSelect">
+              <option value="onion">Onion</option>
+              <option value="tomato">Tomato</option>
+              <option value="rice">Rice</option>
+            </select>
+          </div>
+          <div class="card-body">
+            <div class="supplier-list" id="supplierList">
+              <!-- Onion Suppliers -->
+              <div class="supplier-row best" data-crop="onion">
+                <div class="supplier-row__info">
+                  <div class="supplier-avatar" style="background:linear-gradient(135deg,#1B6B3A,#2a8f50)">RP</div>
+                  <div>
+                    <strong>Ramesh Patil</strong>
+                    <span><i class="bi bi-geo-alt-fill"></i> Nashik • 42 km • <i class="bi bi-star-fill" style="color:#F4A020"></i> 4.8</span>
+                  </div>
+                  <span class="best-deal-badge"><i class="bi bi-trophy-fill"></i> Best Deal</span>
+                </div>
+                <div class="supplier-row__stat"><small>Available</small><strong>320kg</strong></div>
+                <div class="supplier-row__stat"><small>Price</small><strong class="text-success">₹24/kg</strong></div>
+                <button class="btn btn-sm btn-success add-to-draft" data-item="Onion from Ramesh"><i class="bi bi-cart-plus"></i> Add</button>
+              </div>
+              <div class="supplier-row" data-crop="onion">
+                <div class="supplier-row__info">
+                  <div class="supplier-avatar" style="background:linear-gradient(135deg,#2a8f50,#20c997)">SD</div>
+                  <div>
+                    <strong>Sunita Desai</strong>
+                    <span><i class="bi bi-geo-alt-fill"></i> Satara • 118 km • <i class="bi bi-star-fill" style="color:#F4A020"></i> 4.9</span>
+                  </div>
+                </div>
+                <div class="supplier-row__stat"><small>Available</small><strong>600kg</strong></div>
+                <div class="supplier-row__stat"><small>Price</small><strong>₹26/kg</strong></div>
+                <button class="btn btn-sm btn-outline-success add-to-draft" data-item="Onion from Sunita"><i class="bi bi-cart-plus"></i> Add</button>
+              </div>
+              <!-- Tomato Suppliers -->
+              <div class="supplier-row d-none" data-crop="tomato">
+                <div class="supplier-row__info">
+                  <div class="supplier-avatar" style="background:linear-gradient(135deg,#e67e22,#f1c40f)">PM</div>
+                  <div>
+                    <strong>Priya More</strong>
+                    <span><i class="bi bi-geo-alt-fill"></i> Pune • 28 km • <i class="bi bi-star-fill" style="color:#F4A020"></i> 4.7</span>
+                  </div>
+                  <span class="best-deal-badge"><i class="bi bi-trophy-fill"></i> Best Deal</span>
+                </div>
+                <div class="supplier-row__stat"><small>Available</small><strong>180kg</strong></div>
+                <div class="supplier-row__stat"><small>Price</small><strong class="text-success">₹22/kg</strong></div>
+                <button class="btn btn-sm btn-success add-to-draft" data-item="Tomato from Priya"><i class="bi bi-cart-plus"></i> Add</button>
+              </div>
+              <!-- Rice Suppliers -->
+              <div class="supplier-row d-none" data-crop="rice">
+                <div class="supplier-row__info">
+                  <div class="supplier-avatar" style="background:linear-gradient(135deg,#3498db,#2c3e50)">AM</div>
+                  <div>
+                    <strong>Anand More</strong>
+                    <span><i class="bi bi-geo-alt-fill"></i> Kolhapur • 213 km • Grade A</span>
+                  </div>
+                  <span class="best-deal-badge"><i class="bi bi-trophy-fill"></i> Best Deal</span>
+                </div>
+                <div class="supplier-row__stat"><small>Available</small><strong>900kg</strong></div>
+                <div class="supplier-row__stat"><small>Price</small><strong class="text-success">₹90/kg</strong></div>
+                <button class="btn btn-sm btn-success add-to-draft" data-item="Rice from Anand"><i class="bi bi-cart-plus"></i> Add</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DRAFT CART -->
+        <aside class="dashboard-card buyer-draft-card" id="draftCart">
+          <div class="card-header">
+            <h5 class="mb-0"><i class="bi bi-basket2-fill me-2"></i>Draft Cart</h5>
+            <span class="draft-count-pill">3 items</span>
+          </div>
+          <div class="card-body">
+            <div class="draft-item">
+              <div class="draft-item__info">
+                <div class="draft-item__icon" style="background:#fdebd0"><i class="bi bi-circle-fill" style="color:#e67e22"></i></div>
+                <div><strong>Onion</strong><span>Ramesh • 50kg</span></div>
+              </div>
+              <b>₹1,200</b>
+            </div>
+            <div class="draft-item">
+              <div class="draft-item__info">
+                <div class="draft-item__icon" style="background:#fadbd8"><i class="bi bi-circle-fill" style="color:#e74c3c"></i></div>
+                <div><strong>Tomato</strong><span>Priya • 30kg</span></div>
+              </div>
+              <b>₹660</b>
+            </div>
+            <div class="draft-item">
+              <div class="draft-item__info">
+                <div class="draft-item__icon" style="background:#d5f5e3"><i class="bi bi-circle-fill" style="color:#27ae60"></i></div>
+                <div><strong>Rice</strong><span>Anand • 25kg</span></div>
+              </div>
+              <b>₹2,250</b>
+            </div>
+            <div class="draft-total">
+              <span>Estimated total</span>
+              <strong id="draftTotal">₹4,110</strong>
+            </div>
+            <button class="btn btn-accent w-100 mt-3" id="checkoutDraftBtn"><i class="bi bi-send-check"></i> Send Enquiries</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ===== ORDER PIPELINE + ALERTS ===== -->
+      <div class="row g-4 mb-4">
+        <div class="col-xl-8">
+          <section class="dashboard-card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="mb-0"><i class="bi bi-kanban me-2"></i>Order Pipeline</h5>
+                <small class="text-muted">Operational view of open deliveries</small>
+              </div>
+              <a href="buyer-orders.html" class="btn btn-sm btn-outline-success">Open Orders</a>
+            </div>
+            <div class="card-body">
+              <!-- Visual Pipeline Stepper -->
+              <div class="pipeline-stepper">
+                <div class="pipeline-step pipeline-step--warning">
+                  <div class="pipeline-step__dot"><i class="bi bi-hourglass-split"></i></div>
+                  <div class="pipeline-step__content">
+                    <span class="pipeline-step__label">Pending</span>
+                    <strong>1</strong>
+                    <small>Capsicum quote</small>
+                  </div>
+                </div>
+                <div class="pipeline-step__connector"></div>
+                <div class="pipeline-step pipeline-step--info">
+                  <div class="pipeline-step__dot"><i class="bi bi-check2"></i></div>
+                  <div class="pipeline-step__content">
+                    <span class="pipeline-step__label">Confirmed</span>
+                    <strong>2</strong>
+                    <small>Onion, tomato</small>
+                  </div>
+                </div>
+                <div class="pipeline-step__connector"></div>
+                <div class="pipeline-step pipeline-step--primary">
+                  <div class="pipeline-step__dot"><i class="bi bi-truck"></i></div>
+                  <div class="pipeline-step__content">
+                    <span class="pipeline-step__label">In Transit</span>
+                    <strong>2</strong>
+                    <small>Rice, greens</small>
+                  </div>
+                </div>
+                <div class="pipeline-step__connector"></div>
+                <div class="pipeline-step pipeline-step--success">
+                  <div class="pipeline-step__dot"><i class="bi bi-check-circle-fill"></i></div>
+                  <div class="pipeline-step__content">
+                    <span class="pipeline-step__label">Delivered</span>
+                    <strong>8</strong>
+                    <small>This month</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Delivery Slots -->
+              <h6 class="mt-4 mb-3 fw-bold text-muted" style="font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase"><i class="bi bi-calendar2-week me-1"></i> Upcoming Delivery Windows</h6>
+              <div class="delivery-slot-list">
+                <button class="delivery-slot active">
+                  <span>Tomorrow</span>
+                  <strong>6-8 AM</strong>
+                  <small>Kitchen gate</small>
+                </button>
+                <button class="delivery-slot">
+                  <span>Tomorrow</span>
+                  <strong>4-6 PM</strong>
+                  <small>Back dock</small>
+                </button>
+                <button class="delivery-slot">
+                  <span>29 Apr</span>
+                  <strong>7-9 AM</strong>
+                  <small>Main store</small>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="col-xl-4">
+          <section class="dashboard-card h-100 buyer-alerts-card">
+            <div class="card-header">
+              <h5 class="mb-0"><i class="bi bi-bell me-2"></i>Alerts That Matter</h5>
+            </div>
+            <div class="card-body p-0">
+              <div class="notification-list buyer-alerts">
+                <div class="notification-item unread">
+                  <div class="notif-icon bg-success-light text-success"><i class="bi bi-check2-circle"></i></div>
+                  <div class="notif-content">
+                    <p>Ramesh confirmed <strong>50kg tomatoes</strong>.</p>
+                    <span class="notif-time">12 mins ago</span>
+                  </div>
+                </div>
+                <div class="notification-item">
+                  <div class="notif-icon bg-warning-light text-warning"><i class="bi bi-exclamation-triangle"></i></div>
+                  <div class="notif-content">
+                    <p>Capsicum order has <strong>no matched farmer</strong> yet.</p>
+                    <span class="notif-time">1 hour ago</span>
+                  </div>
+                </div>
+                <div class="notification-item">
+                  <div class="notif-icon bg-primary-light text-primary"><i class="bi bi-file-earmark-text"></i></div>
+                  <div class="notif-content">
+                    <p>Invoice <strong>#1042</strong> is ready for GST records.</p>
+                    <span class="notif-time">Today</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ===== STANDING ORDERS (Hotel / Restaurant only) ===== -->
+      <section class="role-panel role-hotel role-restaurant" id="standingOrders">
+        <div class="dashboard-card mb-4">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+              <h5 class="mb-0"><i class="bi bi-repeat me-2"></i>Kitchen Standing Orders</h5>
+              <small class="text-muted">Recurring orders with pause/resume controls</small>
+            </div>
+            <button class="btn btn-sm btn-accent"><i class="bi bi-plus-lg"></i> Add Recurring Item</button>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table farm-table mb-0">
+                <thead><tr><th>Crop</th><th>Farmer</th><th>Quantity</th><th>Frequency</th><th>Next Delivery</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td>Onion</td><td>Ramesh, Nashik</td><td>50kg</td><td>Every Monday</td><td>28 Apr</td><td><span class="badge bg-success standing-status">Active</span></td><td><button class="btn btn-sm btn-outline-secondary standing-toggle">Pause</button> <button class="btn btn-sm btn-outline-danger standing-cancel">Cancel</button></td></tr>
+                  <tr><td>Tomato</td><td>Priya, Pune</td><td>30kg</td><td>Biweekly</td><td>2 May</td><td><span class="badge bg-success standing-status">Active</span></td><td><button class="btn btn-sm btn-outline-secondary standing-toggle">Pause</button> <button class="btn btn-sm btn-outline-danger standing-cancel">Cancel</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WHOLESALER PANEL ===== -->
+      <section class="role-panel role-wholesaler">
+        <div class="dashboard-card mb-4">
+          <div class="card-header"><h5 class="mb-0"><i class="bi bi-boxes me-2"></i>Bulk Buying Console</h5></div>
+          <div class="card-body">
+            <div class="bulk-console">
+              <div><span>Best live lot</span><strong>2,000kg onion</strong><small>Nashik • one farmer • 3% bulk discount</small></div>
+              <div><span>Credit health</span><strong>Low risk</strong><small>All invoices paid within 3 days</small></div>
+              <button class="btn btn-success">Create Bulk Enquiry</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONSUMER PANEL ===== -->
+      <section class="role-panel role-consumer">
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="dashboard-card">
+              <div class="card-header"><h5 class="mb-0"><i class="bi bi-sun me-2"></i>Seasonal Picks For Home</h5></div>
+              <div class="card-body">
+                <div class="seasonal-grid">
+                  <div><img src="assets/images/tomatoes.png" alt="Tomatoes"><strong>Tomatoes</strong><span>₹18/kg</span></div>
+                  <div><img src="assets/images/onions.png" alt="Onions"><strong>Onions</strong><span>₹28/kg</span></div>
+                  <div><img src="assets/images/rice.png" alt="Rice"><strong>Organic Rice</strong><span>₹90/kg</span></div>
+                  <div><img src="assets/images/wheat.png" alt="Wheat"><strong>Wheat</strong><span>₹38/kg</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="dashboard-card h-100">
+              <div class="card-body d-flex flex-column justify-content-center">
+                <p class="text-muted mb-1">Saved vs supermarket</p>
+                <h3 class="fw-bold" style="color:#1B6B3A">₹<span id="savingsCounter" data-target="840">0</span></h3>
+                <div class="form-check form-switch mt-4">
+                  <input class="form-check-input" type="checkbox" id="veggieBoxToggle" checked>
+                  <label class="form-check-label fw-semibold" for="veggieBoxToggle">Weekly veggie box, ₹499/week</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="buyerToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex"><div class="toast-body">Action completed.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,mr',autoDisplay:false},'google_translate_element');}</script>
+  <script src="js/main.js"></script>
+
+  <script src="js/buyer.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — FarmDirect</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/farmer.css">
+</head>
+<body class="dashboard-body">
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Sidebar -->
+  <aside class="dashboard-sidebar" id="sidebar">
+    <div class="sidebar-brand justify-content-end border-bottom-0 pb-0">
+      <button class="sidebar-close d-lg-none" id="sidebarClose"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="sidebar-user pt-0">
+      <div class="user-avatar">RK</div>
+      <div class="user-info">
+        <h6>Ramesh Kale</h6>
+        <p>Nashik, MH</p>
+      </div>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li><a href="farmer-dashboard.html?tab=dashboard-tab" class="nav-item" data-tab="dashboard-tab"><i class="bi bi-grid-1x2"></i> Dashboard</a></li>
+      <li><a href="farmer-listings.html" class="nav-item"><i class="bi bi-box-seam"></i> My Listings</a></li>
+      <li><a href="farmer-orders.html" class="nav-item active"><i class="bi bi-receipt"></i> Orders <span class="badge rounded-pill bg-danger ms-auto">3</span></a></li>
+      <li><a href="farmer-dashboard.html?tab=earnings-tab" class="nav-item" data-tab="earnings-tab"><i class="bi bi-wallet2"></i> Earnings</a></li>
+      <li><a href="farmer-dashboard.html?tab=insights-tab" class="nav-item" data-tab="insights-tab"><i class="bi bi-graph-up-arrow"></i> Market Insights</a></li>
+      <li><a href="farmer-dashboard.html?tab=profile-tab" class="nav-item" data-tab="profile-tab"><i class="bi bi-person"></i> My Profile</a></li>
+      <li><hr style="border-color: var(--color-border); margin: 16px 16px;"></li>
+      <li><a href="index.html" class="nav-item text-muted"><i class="bi bi-house"></i> Home Page</a></li>
+      <li><a href="browse.html" class="nav-item text-muted"><i class="bi bi-shop"></i> Browse Produce</a></li>
+    </ul>
+
+    <div class="sidebar-footer" style="margin-top: auto;">
+      <a href="index.html" class="logout-btn w-100 justify-content-center text-decoration-none p-2 border rounded"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <button class="sidebar-toggler d-lg-none" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+      </button>
+      <h4 class="mb-0 page-title">Order Management</h4>
+      <div class="header-actions">
+        <button class="btn btn-icon notification-btn">
+          <i class="bi bi-bell"></i>
+          <span class="indicator"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="dashboard-content">
+      
+      <!-- Filter Tabs -->
+      <div class="mb-4">
+        <ul class="nav nav-pills custom-pills">
+          <li class="nav-item"><a class="nav-link" href="#">New <span class="badge bg-danger rounded-pill ms-1">3</span></a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Confirmed</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Dispatched</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Completed</a></li>
+          <li class="nav-item"><a class="nav-link text-muted" href="#">All</a></li>
+        </ul>
+      </div>
+
+      <!-- Orders List (using cards for better responsiveness) -->
+      <div class="row g-4">
+        
+        <!-- NEW Order Card -->
+        <div class="col-12">
+          <div class="dashboard-card position-relative overflow-hidden" style="border-left: 4px solid var(--color-danger);">
+            <div class="card-body">
+              <div class="row align-items-center g-3">
+                <div class="col-md-3">
+                  <span class="badge bg-danger-subtle text-danger mb-2">New Request</span>
+                  <h6 class="mb-1 text-muted">Order #ORD-8832</h6>
+                  <p class="mb-0 small"><i class="bi bi-calendar3"></i> 26 Apr 2026, 10:30 AM</p>
+                </div>
+                <div class="col-md-3 border-start">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="fw-bold">Hotel Sai Grand</span>
+                    <span class="badge bg-light text-dark border" title="Hotel Buyer">🏨</span>
+                  </div>
+                  <p class="mb-0 small text-muted"><i class="bi bi-geo-alt"></i> Pune, MH</p>
+                </div>
+                <div class="col-md-3 border-start">
+                  <h6 class="mb-1 fw-bold">Fresh Red Tomatoes</h6>
+                  <p class="mb-0">40 kg @ ₹32/kg</p>
+                </div>
+                <div class="col-md-3 text-md-end">
+                  <h4 class="fw-bold text-primary mb-2">₹1,280</h4>
+                  <div class="d-flex gap-2 justify-content-md-end">
+                    <button class="btn btn-sm btn-outline-danger px-3">Decline ❌</button>
+                    <button class="btn btn-sm btn-success px-3">Accept ✅</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONFIRMED Order Card -->
+        <div class="col-12">
+          <div class="dashboard-card position-relative overflow-hidden" style="border-left: 4px solid var(--color-accent);">
+            <div class="card-body">
+              <div class="row align-items-center g-3">
+                <div class="col-md-3">
+                  <span class="badge bg-warning-subtle text-dark mb-2">Confirmed</span>
+                  <h6 class="mb-1 text-muted">Order #ORD-8829</h6>
+                  <p class="mb-0 small"><i class="bi bi-calendar3"></i> 25 Apr 2026, 02:15 PM</p>
+                </div>
+                <div class="col-md-3 border-start">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="fw-bold">FreshMart Supermarket</span>
+                    <span class="badge bg-light text-dark border" title="Wholesaler">📦</span>
+                  </div>
+                  <p class="mb-0 small text-muted"><i class="bi bi-geo-alt"></i> Mumbai, MH</p>
+                </div>
+                <div class="col-md-3 border-start">
+                  <h6 class="mb-1 fw-bold">Nashik Red Onions</h6>
+                  <p class="mb-0">100 kg @ ₹28/kg</p>
+                  <p class="mb-0 small text-muted mt-1"><i class="bi bi-truck"></i> Expected Dispatch: Today</p>
+                </div>
+                <div class="col-md-3 text-md-end">
+                  <h4 class="fw-bold text-primary mb-2">₹2,800</h4>
+                  <button class="btn btn-sm btn-accent px-3 w-100"><i class="bi bi-truck"></i> Mark as Dispatched</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISPATCHED Order Card -->
+        <div class="col-12">
+          <div class="dashboard-card position-relative overflow-hidden" style="border-left: 4px solid var(--color-primary);">
+            <div class="card-body">
+              <div class="row align-items-center g-3">
+                <div class="col-md-3">
+                  <span class="badge bg-primary-subtle text-primary mb-2">Dispatched</span>
+                  <h6 class="mb-1 text-muted">Order #ORD-8790</h6>
+                  <p class="mb-0 small"><i class="bi bi-calendar3"></i> 24 Apr 2026, 09:00 AM</p>
+                </div>
+                <div class="col-md-3 border-start">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="fw-bold">Amit Desai</span>
+                    <span class="badge bg-light text-dark border" title="Consumer">👤</span>
+                  </div>
+                  <p class="mb-0 small text-muted"><i class="bi bi-geo-alt"></i> Nashik City</p>
+                </div>
+                <div class="col-md-3 border-start">
+                  <h6 class="mb-1 fw-bold">Golden Wheat</h6>
+                  <p class="mb-0">20 kg @ ₹40/kg</p>
+                </div>
+                <div class="col-md-3 text-md-end">
+                  <h4 class="fw-bold text-primary mb-2">₹800</h4>
+                  <button class="btn btn-sm btn-light border px-3 w-100" disabled><i class="bi bi-clock-history"></i> Awaiting Delivery</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPLETED Order Card -->
+        <div class="col-12">
+          <div class="dashboard-card position-relative overflow-hidden" style="border-left: 4px solid var(--color-success); opacity: 0.8;">
+            <div class="card-body">
+              <div class="row align-items-center g-3">
+                <div class="col-md-3">
+                  <span class="badge bg-success mb-2">Completed</span>
+                  <h6 class="mb-1 text-muted">Order #ORD-8705</h6>
+                  <p class="mb-0 small"><i class="bi bi-calendar3"></i> 20 Apr 2026</p>
+                </div>
+                <div class="col-md-3 border-start">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="fw-bold">Green Leaf Restaurant</span>
+                    <span class="badge bg-light text-dark border" title="Hotel Buyer">🏨</span>
+                  </div>
+                  <p class="mb-0 small text-muted"><i class="bi bi-geo-alt"></i> Pune, MH</p>
+                </div>
+                <div class="col-md-3 border-start">
+                  <h6 class="mb-1 fw-bold">Mixed Vegetables</h6>
+                  <p class="mb-0">50 kg</p>
+                </div>
+                <div class="col-md-3 text-md-end">
+                  <h4 class="fw-bold text-success mb-2">₹2,250</h4>
+                  <button class="btn btn-sm btn-outline-secondary px-3 w-100"><i class="bi bi-file-earmark-pdf"></i> View Invoice</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty State (Hidden by default, shown when no orders) -->
+      <div class="dashboard-card text-center py-5 d-none mt-4">
+        <div class="card-body">
+          <div class="mb-3">
+            <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+          </div>
+          <h4>No Orders Yet</h4>
+          <p class="text-muted mb-4">Abhi tak koi order nahi aaya. Apni listings promote karo! 🌾</p>
+          <a href="farmer-listings.html" class="btn btn-accent px-4"><i class="bi bi-plus-lg"></i> Create New Listing</a>
+        </div>
+      </div>
+
+    </div> <!-- End Content Area -->
+  </main>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Google Translate API -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,mr',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+  <script src="js/farmer.js"></script>
+</body>
+</html>

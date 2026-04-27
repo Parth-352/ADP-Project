@@ -1,0 +1,434 @@
+/* ============================================
+   LOGIN PAGE — GLASSMORPHISM DESIGN
+   ============================================ */
+
+/* --- Full-page background --- */
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a2e1a 0%, #13553a 30%, #1B6B3A 50%, #1a5e33 70%, #0d3d1e 100%);
+  padding: 60px 0 80px;
+  overflow: hidden;
+}
+
+/* --- Floating animated orbs --- */
+.login-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.login-bg-orb--1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(244, 160, 32, 0.5), transparent 70%);
+  top: -100px;
+  right: -80px;
+  animation: orbFloat1 8s ease-in-out infinite;
+}
+
+.login-bg-orb--2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(42, 143, 80, 0.5), transparent 70%);
+  bottom: -60px;
+  left: -100px;
+  animation: orbFloat2 10s ease-in-out infinite;
+}
+
+.login-bg-orb--3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 70%);
+  top: 40%;
+  left: 50%;
+  animation: orbFloat3 12s ease-in-out infinite;
+}
+
+.login-bg-orb--4 {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(244, 160, 32, 0.35), transparent 70%);
+  bottom: 20%;
+  right: 15%;
+  animation: orbFloat1 9s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.08); }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-30px, 20px) scale(1.1); }
+  75% { transform: translate(20px, -25px) scale(0.9); }
+}
+
+/* --- Login page header --- */
+.login-header {
+  margin-bottom: 48px;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.login-header-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+}
+
+.login-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 15px rgba(0,0,0,0.15);
+}
+
+.login-header p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* --- Role selector cards (glass) --- */
+.login-roles-row {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.role-card {
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  padding: 36px 24px 30px;
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out 0.15s both;
+}
+
+.role-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.role-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.role-card.selected {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 32px rgba(244, 160, 32, 0.2), inset 0 0 0 1px rgba(244, 160, 32, 0.15);
+}
+
+.role-card__icon {
+  font-size: 3.5rem;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15));
+  transition: transform var(--transition-base);
+}
+
+.role-card:hover .role-card__icon {
+  transform: scale(1.12);
+}
+
+.role-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 6px;
+}
+
+.role-card p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0;
+}
+
+.role-card__check {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 1.3rem;
+  color: var(--color-accent);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.role-card.selected .role-card__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --- Buyer Sub-role Selector --- */
+.buyer-subroles {
+  text-align: center;
+  margin-bottom: 32px;
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+.buyer-subroles h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 14px;
+}
+
+.buyer-subroles__group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-outline-farm {
+  color: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all var(--transition-base);
+}
+
+.btn-outline-farm:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--color-white);
+}
+
+.btn-check:checked + .btn-outline-farm {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-dark);
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(244, 160, 32, 0.3);
+}
+
+/* --- Glass form card --- */
+.glass-card {
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.glass-card.visible {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+/* --- Glass tabs --- */
+.glass-tabs {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-tabs .nav-tabs {
+  border-bottom: none;
+}
+
+.glass-tabs .nav-tabs .nav-link {
+  color: rgba(255, 255, 255, 0.55);
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 16px 24px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  background: transparent;
+  transition: all var(--transition-base);
+}
+
+.glass-tabs .nav-tabs .nav-link:hover {
+  color: rgba(255, 255, 255, 0.85);
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.glass-tabs .nav-tabs .nav-link.active {
+  color: var(--color-accent) !important;
+  border-bottom: 3px solid var(--color-accent);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Glass card body --- */
+.glass-card__body {
+  padding: 32px 28px 36px;
+}
+
+/* --- Form labels --- */
+.glass-card .form-label,
+.login-page .form-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 8px;
+}
+
+/* --- Glass form inputs --- */
+.glass-card .form-control,
+.glass-card .form-select,
+.login-page .form-control,
+.login-page .form-select {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: var(--color-white);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  font-size: 1rem;
+}
+
+.glass-card .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.glass-card .form-control:focus,
+.glass-card .form-select:focus,
+.login-page .form-control:focus,
+.login-page .form-select:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(244, 160, 32, 0.15);
+  color: var(--color-white);
+  outline: none;
+}
+
+.glass-card .form-select option {
+  background: #1a1a1a;
+  color: var(--color-white);
+}
+
+/* --- Glass input group (phone prefix) --- */
+.glass-input-group .input-group-text {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-right: none;
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.glass-input-group .form-control {
+  border-left: none;
+}
+
+/* --- OTP field styling --- */
+.letter-spacing-lg {
+  letter-spacing: 0.5em;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* --- Form validation messages --- */
+.form-error {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ff6b6b;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 107, 107, 0.08);
+  border-left: 3px solid #ff6b6b;
+}
+
+.form-success {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #69db7c;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(105, 219, 124, 0.08);
+  border-left: 3px solid #69db7c;
+}
+
+/* --- Login page btn override --- */
+.login-page .btn-farm {
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  color: var(--color-dark);
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 20px rgba(244, 160, 32, 0.3);
+  transition: all var(--transition-base);
+}
+
+.login-page .btn-farm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(244, 160, 32, 0.45);
+  background: linear-gradient(135deg, var(--color-accent-light), var(--color-accent));
+}
+
+/* --- Responsive --- */
+@media (max-width: 767px) {
+  .login-page {
+    padding: 40px 0 60px;
+  }
+
+  .login-header h1 {
+    font-size: 1.85rem;
+  }
+
+  .login-header p {
+    font-size: 0.95rem;
+  }
+
+  .role-card {
+    padding: 28px 20px 24px;
+  }
+
+  .role-card__icon {
+    font-size: 2.5rem;
+  }
+
+  .glass-card__body {
+    padding: 24px 20px 28px;
+  }
+
+  .login-bg-orb--1 {
+    width: 250px;
+    height: 250px;
+  }
+
+  .login-bg-orb--2 {
+    width: 200px;
+    height: 200px;
+  }
+
+  .login-bg-orb--3,
+  .login-bg-orb--4 {
+    display: none;
+  }
+}
+

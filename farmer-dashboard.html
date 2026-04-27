@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard — FarmDirect</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/farmer.css">
+  
+  <script>
+    // Prevent tab flickering on load
+    (function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tabParam = urlParams.get('tab');
+      if (tabParam && tabParam !== 'dashboard-tab') {
+        const style = document.createElement('style');
+        style.id = 'anti-flicker-style';
+        style.innerHTML = `
+          .tab-pane { display: none !important; }
+          #${tabParam} { display: block !important; opacity: 1 !important; visibility: visible !important; }
+          .sidebar-nav .nav-item.active { background: transparent !important; color: var(--color-text) !important; }
+          .sidebar-nav .nav-item.active i { color: var(--color-text-light) !important; }
+          .sidebar-nav .nav-item[data-tab="${tabParam}"] { background: rgba(27, 107, 58, 0.08) !important; color: var(--color-primary) !important; }
+          .sidebar-nav .nav-item[data-tab="${tabParam}"] i { color: var(--color-primary) !important; }
+        `;
+        document.head.appendChild(style);
+      }
+    })();
+  </script>
+</head>
+<body class="dashboard-body">
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Sidebar -->
+  <aside class="dashboard-sidebar" id="sidebar">
+    <div class="sidebar-brand justify-content-end border-bottom-0 pb-0">
+      <button class="sidebar-close d-lg-none" id="sidebarClose"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="sidebar-user pt-0">
+      <div class="user-avatar">RK</div>
+      <div class="user-info">
+        <h6>Ramesh Kale</h6>
+        <p>Nashik, MH</p>
+      </div>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li><a href="farmer-dashboard.html?tab=dashboard-tab" class="nav-item active" data-tab="dashboard-tab"><i class="bi bi-grid-1x2"></i> Dashboard</a></li>
+      <li><a href="farmer-listings.html" class="nav-item"><i class="bi bi-box-seam"></i> My Listings</a></li>
+      <li><a href="farmer-orders.html" class="nav-item"><i class="bi bi-receipt"></i> Orders <span class="badge rounded-pill bg-danger ms-auto">3</span></a></li>
+      <li><a href="farmer-dashboard.html?tab=earnings-tab" class="nav-item" data-tab="earnings-tab"><i class="bi bi-wallet2"></i> Earnings</a></li>
+      <li><a href="farmer-dashboard.html?tab=insights-tab" class="nav-item" data-tab="insights-tab"><i class="bi bi-graph-up-arrow"></i> Market Insights</a></li>
+      <li><a href="farmer-dashboard.html?tab=profile-tab" class="nav-item" data-tab="profile-tab"><i class="bi bi-person"></i> My Profile</a></li>
+      <li><hr style="border-color: var(--color-border); margin: 16px 16px;"></li>
+      <li><a href="index.html" class="nav-item text-muted"><i class="bi bi-house"></i> Home Page</a></li>
+      <li><a href="browse.html" class="nav-item text-muted"><i class="bi bi-shop"></i> Browse Produce</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="logout-btn w-100 justify-content-center text-decoration-none p-2 border rounded"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <button class="sidebar-toggler d-lg-none" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+      </button>
+      <h4 class="mb-0 page-title" id="pageTitle">Dashboard</h4>
+      <div class="header-actions">
+        <button class="btn btn-icon notification-btn">
+          <i class="bi bi-bell"></i>
+          <span class="indicator"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="dashboard-content">
+      
+      <!-- TAB: DASHBOARD -->
+      <div class="tab-pane active" id="dashboard-tab">
+        <!-- Stats Row -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="bi bi-box-seam"></i></div>
+              <div class="stat-info">
+                <p>Active Listings</p>
+                <h3>6</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="bi bi-clock-history"></i></div>
+              <div class="stat-info">
+                <p>Pending Orders</p>
+                <h3>3</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon primary"><i class="bi bi-currency-rupee"></i></div>
+              <div class="stat-info">
+                <p>This Month</p>
+                <h3>₹12,400</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="bi bi-graph-up-arrow"></i></div>
+              <div class="stat-info">
+                <p>Vs Mandi Price</p>
+                <h3 class="text-success">+22%</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Tip & Actions -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="dashboard-card tip-card saffron-theme">
+              <div class="card-body d-flex align-items-center">
+                <div class="tip-icon"><i class="bi bi-lightbulb"></i></div>
+                <div>
+                  <h5>Weekly Market Tip</h5>
+                  <p class="mb-0">There is high demand for capsicum in Pune this week 📈. If you have harvest ready, list it now for premium prices!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="quick-actions-card dashboard-card">
+              <div class="card-body">
+                <h5>Quick Actions</h5>
+                <div class="d-grid gap-2 mt-3">
+                  <a href="farmer-listings.html" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Add New Listing</a>
+                  <a href="farmer-orders.html" class="btn btn-outline-success"><i class="bi bi-eye"></i> View New Orders</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Pulse & Notifications -->
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="dashboard-card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Price Pulse</h5>
+                <span class="badge bg-light text-dark">Live Market Data</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table farm-table mb-0">
+                    <thead>
+                      <tr>
+                        <th>Crop</th>
+                        <th>Your Price</th>
+                        <th>Mandi Price</th>
+                        <th>Difference</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><div class="d-flex align-items-center gap-2"><img src="assets/images/onions.png" class="table-img-sm" alt="Onion"> Onion</div></td>
+                        <td class="fw-medium">₹32/kg</td>
+                        <td>₹26/kg</td>
+                        <td class="text-success fw-bold">+₹6 <i class="bi bi-check-circle-fill"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="d-flex align-items-center gap-2"><img src="assets/images/tomatoes.png" class="table-img-sm" alt="Tomato"> Tomato</div></td>
+                        <td class="fw-medium">₹24/kg</td>
+                        <td>₹28/kg</td>
+                        <td class="text-danger fw-bold">-₹4 <i class="bi bi-exclamation-triangle-fill"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="d-flex align-items-center gap-2"><img src="assets/images/wheat.png" class="table-img-sm" alt="Wheat"> Wheat</div></td>
+                        <td class="fw-medium">₹40/kg</td>
+                        <td>₹38/kg</td>
+                        <td class="text-success fw-bold">+₹2 <i class="bi bi-check-circle-fill"></i></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="dashboard-card h-100">
+              <div class="card-header">
+                <h5 class="mb-0">Notifications</h5>
+              </div>
+              <div class="card-body p-0">
+                <div class="notification-list">
+                  <div class="notification-item unread">
+                    <div class="notif-icon bg-success-light text-success"><i class="bi bi-cart-plus"></i></div>
+                    <div class="notif-content">
+                      <p><strong>Hotel Sai Grand</strong> ordered 40kg tomatoes.</p>
+                      <span class="notif-time">10 mins ago</span>
+                      <div class="notif-actions mt-2">
+                        <button class="btn btn-sm btn-success">Accept</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="notification-item">
+                    <div class="notif-icon bg-warning-light text-warning"><i class="bi bi-exclamation-circle"></i></div>
+                    <div class="notif-content">
+                      <p>Your <strong>Onion listing</strong> will expire in 2 days.</p>
+                      <span class="notif-time">2 hours ago</span>
+                    </div>
+                  </div>
+                  <div class="notification-item">
+                    <div class="notif-icon bg-primary-light text-primary"><i class="bi bi-wallet2"></i></div>
+                    <div class="notif-content">
+                      <p><strong>₹4,800</strong> was transferred to your UPI.</p>
+                      <span class="notif-time">Yesterday</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- End Dashboard Tab -->
+
+      <!-- TAB: EARNINGS -->
+      <div class="tab-pane" id="earnings-tab" style="display: none;">
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div class="stat-card primary-gradient text-white">
+              <div class="stat-info">
+                <p class="text-white-50 mb-1">Total Earned (This Month)</p>
+                <h2 class="mb-0">₹12,400</h2>
+              </div>
+              <div class="stat-icon bg-white text-primary"><i class="bi bi-wallet2"></i></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="stat-card success-gradient text-white">
+              <div class="stat-info">
+                <p class="text-white-50 mb-1">Extra Profit vs Mandi</p>
+                <h2 class="mb-0">+₹3,200</h2>
+                <small class="text-white">You earned more than the mandi prices this month! 🚀</small>
+              </div>
+              <div class="stat-icon bg-white text-success"><i class="bi bi-graph-up"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Transaction History</h5>
+            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-download"></i> Download</button>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table farm-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Buyer</th>
+                    <th>Crop</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>26 Apr 2026</td>
+                    <td><i class="bi bi-building"></i> Hotel Sai Grand</td>
+                    <td>Tomatoes (40kg)</td>
+                    <td class="fw-bold">₹1,280</td>
+                    <td><span class="badge bg-warning text-dark">Pending ⏳</span></td>
+                  </tr>
+                  <tr>
+                    <td>24 Apr 2026</td>
+                    <td><i class="bi bi-person"></i> Amit Desai</td>
+                    <td>Onions (20kg)</td>
+                    <td class="fw-bold">₹640</td>
+                    <td><span class="badge bg-success">Paid ✅</span></td>
+                  </tr>
+                  <tr>
+                    <td>20 Apr 2026</td>
+                    <td><i class="bi bi-shop"></i> FreshMart Supermarket</td>
+                    <td>Wheat (100kg)</td>
+                    <td class="fw-bold">₹4,000</td>
+                    <td><span class="badge bg-success">Paid ✅</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div> <!-- End Earnings Tab -->
+
+      <!-- TAB: MARKET INSIGHTS -->
+      <div class="tab-pane" id="insights-tab" style="display: none;">
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="dashboard-card h-100">
+              <div class="card-header">
+                <h5 class="mb-0">Price Trends (Pune District)</h5>
+              </div>
+              <div class="card-body">
+                <!-- CSS Bar Chart -->
+                <div class="css-chart-container">
+                  <div class="chart-bar-group">
+                    <div class="chart-bar bg-success" style="height: 60%;" title="Onion: ₹32"></div>
+                    <span class="chart-label">Onion</span>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar bg-warning" style="height: 40%;" title="Tomato: ₹24"></div>
+                    <span class="chart-label">Tomato</span>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar bg-primary" style="height: 80%;" title="Wheat: ₹40"></div>
+                    <span class="chart-label">Wheat</span>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar bg-danger" style="height: 95%;" title="Capsicum: ₹60"></div>
+                    <span class="chart-label">Capsicum</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="dashboard-card h-100">
+              <div class="card-header">
+                <h5 class="mb-0">High Demand Alerts</h5>
+              </div>
+              <div class="card-body">
+                <ul class="demand-list">
+                  <li>
+                    <i class="bi bi-graph-up-arrow text-danger"></i>
+                    <div>
+                      <h6>Capsicum (Pune)</h6>
+                      <small>Prices up by 15% this week</small>
+                    </div>
+                  </li>
+                  <li>
+                    <i class="bi bi-graph-up-arrow text-danger"></i>
+                    <div>
+                      <h6>Spinach (Mumbai)</h6>
+                      <small>Short supply, hotels searching</small>
+                    </div>
+                  </li>
+                  <li>
+                    <i class="bi bi-dash text-secondary"></i>
+                    <div>
+                      <h6>Onion (Nashik)</h6>
+                      <small>Prices stable, high volume</small>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- End Insights Tab -->
+
+      <!-- TAB: MY PROFILE -->
+      <div class="tab-pane" id="profile-tab" style="display: none;">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="dashboard-card text-center profile-summary-card">
+              <div class="card-body">
+                <div class="profile-avatar-large mx-auto mb-3">RK</div>
+                <h4>Ramesh Kale</h4>
+                <p class="text-muted"><i class="bi bi-geo-alt"></i> Nashik, Maharashtra</p>
+                <div class="profile-rating mb-3">
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <i class="bi bi-star-half text-warning"></i>
+                  <span class="ms-1 fw-bold">4.8</span> (42 Reviews)
+                </div>
+                <div class="badges-wrapper d-flex flex-wrap justify-content-center gap-2">
+                  <span class="badge bg-success-subtle text-success border border-success-subtle">Verified Farmer <i class="bi bi-check-circle-fill"></i></span>
+                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Top Seller</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h5 class="mb-0">Farm Details</h5>
+              </div>
+              <div class="card-body">
+                <form id="profileForm">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Full Name</label>
+                      <input type="text" class="form-control" value="Ramesh Kale">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Phone Number</label>
+                      <input type="text" class="form-control" value="+91 98765 43210">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Farm Name</label>
+                      <input type="text" class="form-control" value="Kale Agro Farms">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">District</label>
+                      <select class="form-select">
+                        <option>Nashik</option>
+                        <option>Pune</option>
+                        <option>Kolhapur</option>
+                      </select>
+                    </div>
+                    <div class="col-md-12">
+                      <label class="form-label">Crops Grown (Comma separated)</label>
+                      <input type="text" class="form-control" value="Tomatoes, Onions, Wheat, Grapes">
+                    </div>
+                    <div class="col-md-12">
+                      <label class="form-label d-block">Farming Method</label>
+                      <div class="btn-group w-100" role="group">
+                        <input type="radio" class="btn-check" name="farmingMethod" id="methodOrganic" autocomplete="off" checked>
+                        <label class="btn btn-outline-success" for="methodOrganic">Organic (No Chemicals)</label>
+
+                        <input type="radio" class="btn-check" name="farmingMethod" id="methodConventional" autocomplete="off">
+                        <label class="btn btn-outline-success" for="methodConventional">Conventional</label>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <label class="form-label">About My Farm</label>
+                      <textarea class="form-control" rows="3">We have been farming in Nashik for 3 generations. We specialize in high-quality organic tomatoes and red onions. We use drip irrigation to save water.</textarea>
+                    </div>
+                    <div class="col-12 mt-4 text-end">
+                      <button type="submit" class="btn btn-accent px-4">Save Changes</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- End Profile Tab -->
+
+    </div> <!-- End Content Area -->
+  </main>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Google Translate API -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,mr',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+  <script src="js/farmer.js"></script>
+</body>
+</html>

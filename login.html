@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FarmDirect</title>
+    <meta name="description" content="Login or sign up to FarmDirect — the direct marketplace connecting Maharashtra farmers with buyers.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Login Page Wrapper -->
+    <section class="login-page">
+        <!-- Animated Background Orbs -->
+        <div class="login-bg-orb login-bg-orb--1"></div>
+        <div class="login-bg-orb login-bg-orb--2"></div>
+        <div class="login-bg-orb login-bg-orb--3"></div>
+        <div class="login-bg-orb login-bg-orb--4"></div>
+
+        <div class="container position-relative" style="z-index: 2;">
+
+            <!-- 2. Hero / Page Header -->
+            <div class="text-center login-header">
+                <div class="login-header-icon">🌿</div>
+                <h1 id="pageTitle">Welcome to FarmDirect</h1>
+                <p id="pageSubtitle">Join our community of farmers and buyers directly connecting for better trade.</p>
+            </div>
+
+            <!-- 3. Role Selector -->
+            <div class="row g-4 justify-content-center mb-4 login-roles-row">
+                <div class="col-sm-6 col-lg-5">
+                    <div class="role-card" id="roleFarmer" onclick="selectRole('farmer')">
+                        <div class="role-card__icon">🌾</div>
+                        <h3 id="roleFarmerText">I'm a Farmer</h3>
+                        <p id="roleFarmerDesc">Sell your produce directly to buyers.</p>
+                        <div class="role-card__check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-5">
+                    <div class="role-card" id="roleBuyer" onclick="selectRole('buyer')">
+                        <div class="role-card__icon">🏨</div>
+                        <h3 id="roleBuyerText">I'm a Buyer</h3>
+                        <p id="roleBuyerDesc">Source fresh produce directly from farms.</p>
+                        <div class="role-card__check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Buyer Sub-role Selector -->
+            <div id="buyerSubRoles" class="buyer-subroles d-none">
+                <h5 id="buyerSubRoleText">What type of buyer are you?</h5>
+                <div class="buyer-subroles__group">
+                    <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+                    <label class="btn btn-outline-farm rounded-pill px-4" for="btnradio1" id="subRoleHotel">Hotel</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+                    <label class="btn btn-outline-farm rounded-pill px-4" for="btnradio2" id="subRoleRestaurant">Restaurant</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
+                    <label class="btn btn-outline-farm rounded-pill px-4" for="btnradio3" id="subRoleWholesaler">Wholesaler</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="btnradio4" autocomplete="off">
+                    <label class="btn btn-outline-farm rounded-pill px-4" for="btnradio4" id="subRoleIndividual">Individual</label>
+                </div>
+            </div>
+
+            <!-- Form Area -->
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <div id="formContainer" class="glass-card d-none">
+                        <!-- 5. Tab Switcher -->
+                        <div class="glass-tabs">
+                            <ul class="nav nav-tabs nav-fill" id="authTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab">Login</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="signup-tab" data-bs-toggle="tab" data-bs-target="#signup" type="button" role="tab">Sign Up</button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="glass-card__body">
+                            <div class="tab-content" id="authTabsContent">
+
+                                <!-- 4. Login Form -->
+                                <div class="tab-pane fade show active" id="login" role="tabpanel">
+                                    <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+                                        <div class="mb-4">
+                                            <label class="form-label" id="lblLoginPhone"><i class="fa-solid fa-phone me-2 text-accent"></i>Phone Number</label>
+                                            <div class="input-group input-group-lg glass-input-group">
+                                                <span class="input-group-text">+91</span>
+                                                <input type="tel" class="form-control" id="loginPhone" placeholder="Enter 10-digit number" maxlength="10">
+                                            </div>
+                                            <div class="form-error d-none" id="loginPhoneError"><i class="fa-solid fa-triangle-exclamation me-1"></i>Please enter a valid 10-digit number</div>
+                                        </div>
+
+                                        <div class="mb-4 d-none" id="otpGroup">
+                                            <label class="form-label" id="lblLoginOTP"><i class="fa-solid fa-shield-halved me-2 text-accent"></i>Enter 4-digit OTP</label>
+                                            <input type="text" class="form-control form-control-lg text-center letter-spacing-lg" id="loginOtp" placeholder="••••" maxlength="4">
+                                            <div class="form-error d-none" id="loginOtpError"><i class="fa-solid fa-triangle-exclamation me-1"></i>OTP cannot be empty and must be 4 digits</div>
+                                            <div class="form-success" id="otpSentMsg"><i class="fa-solid fa-check-circle me-1"></i> OTP sent to your phone! (Use 1234 for demo)</div>
+                                        </div>
+
+                                        <button type="button" class="btn btn-farm w-100 btn-lg" id="btnSendOtp" onclick="sendOtp()"><i class="fa-solid fa-paper-plane me-2"></i>Send OTP</button>
+                                        <button type="submit" class="btn btn-farm w-100 btn-lg d-none" id="btnVerifyLogin"><i class="fa-solid fa-right-to-bracket me-2"></i>Verify & Login</button>
+                                    </form>
+                                </div>
+
+                                <!-- 5. Sign Up Form -->
+                                <div class="tab-pane fade" id="signup" role="tabpanel">
+                                    <form id="signupForm" onsubmit="handleSignup(event)" novalidate>
+                                        <div class="mb-3">
+                                            <label class="form-label" id="lblSignupName"><i class="fa-solid fa-user me-2 text-accent"></i>Full Name</label>
+                                            <input type="text" class="form-control form-control-lg" id="signupName" placeholder="Enter your full name">
+                                            <div class="form-error d-none" id="signupNameError"><i class="fa-solid fa-triangle-exclamation me-1"></i>Name is required</div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label" id="lblSignupPhone"><i class="fa-solid fa-phone me-2 text-accent"></i>Phone Number</label>
+                                            <div class="input-group input-group-lg glass-input-group">
+                                                <span class="input-group-text">+91</span>
+                                                <input type="tel" class="form-control" id="signupPhone" placeholder="Enter 10-digit number" maxlength="10">
+                                            </div>
+                                            <div class="form-error d-none" id="signupPhoneError"><i class="fa-solid fa-triangle-exclamation me-1"></i>Please enter a valid 10-digit number</div>
+                                        </div>
+
+                                        <div class="mb-3 d-none" id="businessNameGroup">
+                                            <label class="form-label" id="lblSignupBusiness"><i class="fa-solid fa-building me-2 text-accent"></i>Business Name (Optional)</label>
+                                            <input type="text" class="form-control form-control-lg" id="signupBusiness" placeholder="E.g. Taj Hotel, Green Grocers">
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label" id="lblSignupLocation"><i class="fa-solid fa-location-dot me-2 text-accent"></i>Village / District</label>
+                                            <select class="form-select form-select-lg" id="signupLocation">
+                                                <option value="" selected disabled id="optSelectLocation">Select your location</option>
+                                                <option value="pune">Pune</option>
+                                                <option value="nashik">Nashik</option>
+                                                <option value="satara">Satara</option>
+                                                <option value="ahmednagar">Ahmednagar</option>
+                                                <option value="kolhapur">Kolhapur</option>
+                                            </select>
+                                            <div class="form-error d-none" id="signupLocationError"><i class="fa-solid fa-triangle-exclamation me-1"></i>Please select a location</div>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-farm w-100 btn-lg" id="btnSignup"><i class="fa-solid fa-user-plus me-2"></i>Create Account</button>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-brand mb-3">
+                        <i class="fa-solid fa-leaf text-accent"></i> FarmDirect
+                    </a>
+                    <p class="footer-desc">Empowering farmers and buyers through direct, transparent trade. Eliminating middlemen for a fairer agricultural ecosystem.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Market</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5>Contact Us</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fa-solid fa-phone me-2"></i> +91 98765 43210</a></li>
+                        <li><a href="#"><i class="fa-solid fa-envelope me-2"></i> support@farmdirect.com</a></li>
+                        <li><a href="#"><i class="fa-solid fa-location-dot me-2"></i> Pune, Maharashtra</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmDirect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main JS for Navbar -->
+    <script src="js/main.js"></script>
+
+    <!-- Page Logic -->
+    <script src="js/login.js"></script>
+</body>
+</html>

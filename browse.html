@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Produce — FarmDirect</title>
+  <meta name="description" content="Browse fresh produce from Maharashtra farmers. Filter by category, district, grade, and price.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/browse.css">
+</head>
+<body>
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- ======= HERO HEADER ======= -->
+  <section class="browse-hero">
+    <!-- Slideshow Background -->
+    <div class="browse-hero__slideshow">
+      <div class="browse-hero__slide active" style="background-image: url('assets/images/slide1.png')"></div>
+      <div class="browse-hero__slide" style="background-image: url('assets/images/slide2.png')"></div>
+      <div class="browse-hero__slide" style="background-image: url('assets/images/slide3.png')"></div>
+      <div class="browse-hero__slide" style="background-image: url('assets/images/slide4.png')"></div>
+    </div>
+    <div class="browse-hero__bg"></div>
+    <div class="browse-hero__overlay"></div>
+    <div class="container position-relative" style="z-index:2">
+      <div class="browse-hero__content text-center">
+        <span class="browse-hero__chip"><i class="bi bi-patch-check-fill"></i> Verified Farmers Only</span>
+        <h1 class="browse-hero__title">Fresh From <span>Maharashtra</span> Farms</h1>
+        <p class="browse-hero__sub">Discover the finest produce — handpicked, graded &amp; delivered directly from the source.</p>
+        <div class="browse-hero__search">
+          <i class="bi bi-search"></i>
+          <input type="text" id="produceSearch" placeholder="Search crops, farmers, districts…">
+          <button class="btn" id="searchBtn">Search</button>
+        </div>
+        <div class="browse-hero__stats">
+          <div class="browse-hero__stat">
+            <span class="browse-hero__stat-num" id="listingCount">248</span>
+            <span class="browse-hero__stat-label">Listings Today</span>
+          </div>
+          <div class="browse-hero__stat-divider"></div>
+          <div class="browse-hero__stat">
+            <span class="browse-hero__stat-num">36</span>
+            <span class="browse-hero__stat-label">Districts</span>
+          </div>
+          <div class="browse-hero__stat-divider"></div>
+          <div class="browse-hero__stat">
+            <span class="browse-hero__stat-num">1.2k</span>
+            <span class="browse-hero__stat-label">Active Farmers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CATEGORY CHIPS ======= -->
+  <section class="browse-categories">
+    <div class="container">
+      <div class="browse-categories__row">
+        <button class="cat-chip active" data-cat="all"><i class="bi bi-grid-3x3-gap-fill"></i> All</button>
+        <button class="cat-chip" data-cat="Vegetables"><i class="bi bi-flower1"></i> Vegetables</button>
+        <button class="cat-chip" data-cat="Fruits"><i class="bi bi-apple"></i> Fruits</button>
+        <button class="cat-chip" data-cat="Grains"><i class="bi bi-basket2-fill"></i> Grains</button>
+        <button class="cat-chip" data-cat="Dairy"><i class="bi bi-cup-hot-fill"></i> Dairy</button>
+        <button class="cat-chip" data-cat="Leafy Greens"><i class="bi bi-tree-fill"></i> Leafy Greens</button>
+        <button class="cat-chip" data-cat="Spices"><i class="bi bi-fire"></i> Spices</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= MAIN BROWSE ======= -->
+  <section class="browse-main">
+    <div class="container">
+      <div class="row g-4">
+        <!-- FILTER SIDEBAR -->
+        <div class="col-lg-3">
+          <aside class="browse-filter" id="filterSidebar">
+            <div class="browse-filter__head">
+              <h5><i class="bi bi-sliders"></i> Filters</h5>
+              <button class="browse-filter__clear" id="clearFilters">Reset</button>
+            </div>
+
+            <!-- District -->
+            <div class="browse-filter__group">
+              <h6>District</h6>
+              <select class="form-select filter-district" id="districtSelect">
+                <option value="all">All Maharashtra</option>
+                <option value="Nashik">Nashik</option>
+                <option value="Pune">Pune</option>
+                <option value="Nagpur">Nagpur</option>
+                <option value="Aurangabad">Aurangabad</option>
+                <option value="Kolhapur">Kolhapur</option>
+                <option value="Solapur">Solapur</option>
+                <option value="Satara">Satara</option>
+              </select>
+            </div>
+
+            <!-- Grade -->
+            <div class="browse-filter__group">
+              <h6>Quality Grade</h6>
+              <div class="browse-filter__grades">
+                <label class="grade-pill grade-a"><input type="checkbox" class="filter-grade" value="A"> Grade A</label>
+                <label class="grade-pill grade-b"><input type="checkbox" class="filter-grade" value="B"> Grade B</label>
+                <label class="grade-pill grade-c"><input type="checkbox" class="filter-grade" value="C"> Grade C</label>
+              </div>
+            </div>
+
+            <!-- Organic -->
+            <div class="browse-filter__group">
+              <h6>Certification</h6>
+              <label class="organic-toggle">
+                <input type="checkbox" id="organicToggle" class="filter-organic">
+                <span class="organic-toggle__track"></span>
+                <span class="organic-toggle__label"><i class="bi bi-leaf-fill"></i> Organic Only</span>
+              </label>
+            </div>
+
+            <!-- Price -->
+            <div class="browse-filter__group browse-filter__group--last">
+              <div class="d-flex justify-content-between align-items-center">
+                <h6>Max Price</h6>
+                <span class="browse-filter__price-val" id="priceDisplay">₹500</span>
+              </div>
+              <input type="range" class="browse-filter__range" min="0" max="500" step="10" id="priceRange" value="500">
+              <div class="d-flex justify-content-between"><small class="text-muted">₹0</small><small class="text-muted">₹500+</small></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- PRODUCE GRID -->
+        <div class="col-lg-9">
+          <!-- Sort Bar -->
+          <div class="browse-sort">
+            <p class="browse-sort__count"><span id="resultCount">6</span> products found</p>
+            <div class="browse-sort__right">
+              <label>Sort by</label>
+              <select id="sortSelect">
+                <option value="newest">Newest</option>
+                <option value="price-low">Price: Low → High</option>
+                <option value="price-high">Price: High → Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid -->
+          <div class="row g-4" id="produceGrid">
+
+            <!-- Item 1: Red Onions -->
+            <div class="col-sm-6 col-xl-4 produce-item" data-name="Red Onions" data-farmer="Ramesh Patil" data-district="Nashik" data-category="Vegetables" data-grade="A" data-organic="false" data-price="28" data-rating="4.8" data-date="2026-04-24">
+              <div class="pcard">
+                <div class="pcard__img">
+                  <img src="assets/images/onions.png" alt="Red Onions">
+                  <span class="pcard__grade pcard__grade--a">A</span>
+                </div>
+                <div class="pcard__body">
+                  <div class="pcard__top">
+                    <h5 class="pcard__name">Red Onions</h5>
+                    <div class="pcard__price">₹28<small>/kg</small></div>
+                  </div>
+                  <div class="pcard__farmer">
+                    <div class="pcard__avatar">RP</div>
+                    <div>
+                      <span class="pcard__farmer-name">Ramesh Patil</span>
+                      <span class="pcard__loc"><i class="bi bi-geo-alt-fill"></i> Nashik</span>
+                    </div>
+                  </div>
+                  <div class="pcard__meta">
+                    <span><i class="bi bi-box-seam"></i> 320 kg</span>
+                    <span><i class="bi bi-calendar3"></i> 24 Apr</span>
+                  </div>
+                  <div class="pcard__foot">
+                    <div class="pcard__rating"><i class="bi bi-star-fill"></i> 4.8 <span>(32)</span></div>
+                    <button class="pcard__btn" onclick="openDetailsModal(this)">View <i class="bi bi-arrow-right"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2: Alphonso Mango -->
+            <div class="col-sm-6 col-xl-4 produce-item" data-name="Alphonso Mango" data-farmer="Sunita Desai" data-district="Satara" data-category="Fruits" data-grade="A" data-organic="true" data-price="450" data-rating="4.9" data-date="2026-04-25">
+              <div class="pcard pcard--organic">
+                <div class="pcard__img">
+                  <img src="assets/images/mango.png" alt="Alphonso Mango">
+                  <span class="pcard__grade pcard__grade--a">A</span>
+                  <span class="pcard__organic-tag"><i class="bi bi-leaf-fill"></i> Organic</span>
+                </div>
+                <div class="pcard__body">
+                  <div class="pcard__top">
+                    <h5 class="pcard__name">Alphonso Mango</h5>
+                    <div class="pcard__price">₹450<small>/dz</small></div>
+                  </div>
+                  <div class="pcard__farmer">
+                    <div class="pcard__avatar" style="background:#2a8f50">SD</div>
+                    <div>
+                      <span class="pcard__farmer-name">Sunita Desai</span>
+                      <span class="pcard__loc"><i class="bi bi-geo-alt-fill"></i> Satara</span>
+                    </div>
+                  </div>
+                  <div class="pcard__meta">
+                    <span><i class="bi bi-box-seam"></i> 50 dozen</span>
+                    <span><i class="bi bi-calendar3"></i> 25 Apr</span>
+                  </div>
+                  <div class="pcard__foot">
+                    <div class="pcard__rating"><i class="bi bi-star-fill"></i> 4.9 <span>(120)</span></div>
+                    <button class="pcard__btn" onclick="openDetailsModal(this)">View <i class="bi bi-arrow-right"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3: Fresh Tomatoes -->
+            <div class="col-sm-6 col-xl-4 produce-item" data-name="Fresh Tomatoes" data-farmer="Vijay Pawar" data-district="Pune" data-category="Vegetables" data-grade="B" data-organic="false" data-price="18" data-rating="4.2" data-date="2026-04-22">
+              <div class="pcard">
+                <div class="pcard__img">
+                  <img src="assets/images/tomatoes.png" alt="Fresh Tomatoes">
+                  <span class="pcard__grade pcard__grade--b">B</span>
+                </div>
+                <div class="pcard__body">
+                  <div class="pcard__top">
+                    <h5 class="pcard__name">Fresh Tomatoes</h5>
+                    <div class="pcard__price">₹18<small>/kg</small></div>
+                  </div>
+                  <div class="pcard__farmer">
+                    <div class="pcard__avatar" style="background:#e67e22">VP</div>
+                    <div>
+                      <span class="pcard__farmer-name">Vijay Pawar</span>
+                      <span class="pcard__loc"><i class="bi bi-geo-alt-fill"></i> Pune</span>
+                    </div>
+                  </div>
+                  <div class="pcard__meta">
+                    <span><i class="bi bi-box-seam"></i> 800 kg</span>
+                    <span><i class="bi bi-calendar3"></i> 22 Apr</span>
+                  </div>
+                  <div class="pcard__foot">
+                    <div class="pcard__rating"><i class="bi bi-star-fill"></i> 4.2 <span>(15)</span></div>
+                    <button class="pcard__btn" onclick="openDetailsModal(this)">View <i class="bi bi-arrow-right"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4: Basmati Rice -->
+            <div class="col-sm-6 col-xl-4 produce-item" data-name="Basmati Rice" data-farmer="Anand More" data-district="Kolhapur" data-category="Grains" data-grade="A" data-organic="true" data-price="90" data-rating="4.7" data-date="2026-04-20">
+              <div class="pcard pcard--organic">
+                <div class="pcard__img">
+                  <img src="assets/images/rice.png" alt="Basmati Rice">
+                  <span class="pcard__grade pcard__grade--a">A</span>
+                  <span class="pcard__organic-tag"><i class="bi bi-leaf-fill"></i> Organic</span>
+                </div>
+                <div class="pcard__body">
+                  <div class="pcard__top">
+                    <h5 class="pcard__name">Basmati Rice</h5>
+                    <div class="pcard__price">₹90<small>/kg</small></div>
+                  </div>
+                  <div class="pcard__farmer">
+                    <div class="pcard__avatar" style="background:#3498db">AM</div>
+                    <div>
+                      <span class="pcard__farmer-name">Anand More</span>
+                      <span class="pcard__loc"><i class="bi bi-geo-alt-fill"></i> Kolhapur</span>
+                    </div>
+                  </div>
+                  <div class="pcard__meta">
+                    <span><i class="bi bi-box-seam"></i> 1200 kg</span>
+                    <span><i class="bi bi-calendar3"></i> 20 Apr</span>
+                  </div>
+                  <div class="pcard__foot">
+                    <div class="pcard__rating"><i class="bi bi-star-fill"></i> 4.7 <span>(55)</span></div>
+                    <button class="pcard__btn" onclick="openDetailsModal(this)">View <i class="bi bi-arrow-right"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 5: Cow Milk -->
+            <div class="col-sm-6 col-xl-4 produce-item" data-name="Cow Milk" data-farmer="Gokul Dairy Farm" data-district="Pune" data-category="Dairy" data-grade="A" data-organic="false" data-price="55" data-rating="4.5" data-date="2026-04-27">
+              <div class="pcard">
+                <div class="pcard__img">
+                  <img src="assets/images/hero-farm.png" alt="Fresh Cow Milk">
+                  <span class="pcard__grade pcard__grade--a">A</span>
+                </div>
+                <div class="pcard__body">
+                  <div class="pcard__top">
+                    <h5 class="pcard__name">Fresh Cow Milk</h5>
+                    <div class="pcard__price">₹55<small>/L</small></div>
+                  </div>
+                  <div class="pcard__farmer">
+                    <div class="pcard__avatar" style="background:#8e44ad">GD</div>
+                    <div>
+                      <span class="pcard__farmer-name">Gokul Dairy</span>
+                      <span class="pcard__loc"><i class="bi bi-geo-alt-fill"></i> Pune</span>
+                    </div>
+                  </div>
+                  <div class="pcard__meta">
+                    <span><i class="bi bi-box-seam"></i> 100 L/day</span>
+                    <span><i class="bi bi-calendar3"></i> 27 Apr</span>
+                  </div>
+                  <div class="pcard__foot">
+                    <div class="pcard__rating"><i class="bi bi-star-fill"></i> 4.5 <span>(89)</span></div>
+                    <button class="pcard__btn" onclick="openDetailsModal(this)">View <i class="bi bi-arrow-right"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 6: Golden Wheat -->
+            <div class="col-sm-6 col-xl-4 produce-item" data-name="Golden Wheat" data-farmer="Santosh Shinde" data-district="Solapur" data-category="Grains" data-grade="C" data-organic="false" data-price="22" data-rating="3.8" data-date="2026-04-15">
+              <div class="pcard">
+                <div class="pcard__img">
+                  <img src="assets/images/wheat.png" alt="Golden Wheat">
+                  <span class="pcard__grade pcard__grade--c">C</span>
+                </div>
+                <div class="pcard__body">
+                  <div class="pcard__top">
+                    <h5 class="pcard__name">Golden Wheat</h5>
+                    <div class="pcard__price">₹22<small>/kg</small></div>
+                  </div>
+                  <div class="pcard__farmer">
+                    <div class="pcard__avatar" style="background:#d35400">SS</div>
+                    <div>
+                      <span class="pcard__farmer-name">Santosh Shinde</span>
+                      <span class="pcard__loc"><i class="bi bi-geo-alt-fill"></i> Solapur</span>
+                    </div>
+                  </div>
+                  <div class="pcard__meta">
+                    <span><i class="bi bi-box-seam"></i> 5000 kg</span>
+                    <span><i class="bi bi-calendar3"></i> 15 Apr</span>
+                  </div>
+                  <div class="pcard__foot">
+                    <div class="pcard__rating"><i class="bi bi-star-fill"></i> 3.8 <span>(8)</span></div>
+                    <button class="pcard__btn" onclick="openDetailsModal(this)">View <i class="bi bi-arrow-right"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="noResults" class="col-12 text-center py-5 d-none">
+              <div class="browse-empty">
+                <i class="bi bi-search"></i>
+                <h4>No produce found</h4>
+                <p>Try adjusting your filters or search terms.</p>
+                <button class="btn btn-outline-accent mt-2" onclick="document.getElementById('clearFilters').click()">Clear All Filters</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="browse-pagination" aria-label="Produce pagination">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled"><a class="page-link" href="#">← Prev</a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">Next →</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= PRODUCE DETAIL MODAL ======= -->
+  <div class="modal fade" id="produceDetailModal" tabindex="-1" aria-labelledby="produceDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content border-0 overflow-hidden shadow-lg" style="border-radius:20px">
+        <div class="modal-header bg-light border-0">
+          <h5 class="modal-title fw-bold" id="produceDetailModalLabel">Produce Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-lg-5 position-relative">
+              <img src="" id="modalImage" class="img-fluid w-100 h-100 object-fit-cover" alt="Produce" style="min-height:300px">
+              <span id="modalGradeBadge" class="position-absolute top-0 end-0 m-3 badge bg-success fs-5 shadow">Grade A</span>
+              <span id="modalOrganicBadge" class="position-absolute bottom-0 start-0 m-3 badge bg-success text-white shadow"><i class="bi bi-leaf-fill"></i> Organic</span>
+            </div>
+            <div class="col-lg-7 p-4 p-md-5">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold mb-0" id="modalTitle">Produce Name</h2>
+                <h3 class="fw-bold text-accent mb-0" id="modalPrice">₹0 <span class="fs-6 text-muted fw-normal">/kg</span></h3>
+              </div>
+              <div class="card bg-light border-0 mb-4 p-3 rounded-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width:50px;height:50px"><i class="bi bi-person-fill fs-3 text-accent"></i></div>
+                  <div>
+                    <h5 class="mb-0 fw-bold" id="modalFarmerName">Farmer</h5>
+                    <p class="mb-0 text-muted small"><i class="bi bi-geo-alt-fill text-danger"></i> <span id="modalDistrict">District</span></p>
+                  </div>
+                  <div class="ms-auto text-end">
+                    <div class="text-warning"><i class="bi bi-star-fill"></i> <span id="modalRating">4.0</span></div>
+                    <div class="small text-muted">Rating</div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-secondary mb-4" id="modalDescription">Freshly harvested, hand-picked produce directly from the farm.</p>
+              <div class="row mb-4">
+                <div class="col-6">
+                  <h6 class="fw-bold text-uppercase text-muted small mb-1">Quantity</h6>
+                  <p class="fw-medium fs-5 mb-0" id="modalQuantity">0 kg</p>
+                </div>
+                <div class="col-6">
+                  <h6 class="fw-bold text-uppercase text-muted small mb-1">Harvested</h6>
+                  <p class="fw-medium fs-5 mb-0" id="modalDate">01 Jan 2026</p>
+                </div>
+              </div>
+              <div class="mb-4">
+                <h6 class="fw-bold text-uppercase text-muted small mb-2">Grades</h6>
+                <div class="d-flex gap-2" id="modalGradeOptions"></div>
+              </div>
+              <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4 pt-3 border-top">
+                <button type="button" class="btn btn-light px-4 py-2" data-bs-dismiss="modal">Close</button>
+                <a href="login.html" class="btn btn-accent px-5 py-2 fw-bold shadow-sm">Place Order <i class="bi bi-arrow-right ms-2"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" fill="#F4A020"/><path d="M18 8c-2 4-6 6-6 11a6 6 0 0012 0c0-5-4-7-6-11z" fill="#1B6B3A"/></svg>
+            FarmDirect
+          </div>
+          <p class="footer-desc">Connecting Maharashtra's farmers directly with buyers. Fresh produce, fair prices, no middlemen.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Platform</h5>
+          <ul class="footer-links">
+            <li><a href="browse.html">Browse Produce</a></li>
+            <li><a href="farmer-dashboard.html">Farmer Dashboard</a></li>
+            <li><a href="buyer-dashboard.html">Buyer Dashboard</a></li>
+            <li><a href="login.html">Login / Sign Up</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Resources</h5>
+          <ul class="footer-links">
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>Districts We Serve</h5>
+          <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.8">Nashik · Pune · Kolhapur · Solapur · Satara · Sangli · Ahmednagar · Aurangabad · Nagpur · Amravati · Jalgaon · Dhule · Latur · Osmanabad</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 FarmDirect. Made with <i class="bi bi-heart-fill" style="color:#F4A020"></i> for Maharashtra's Farmers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage:'en', includedLanguages:'en,mr', autoDisplay:false }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script src="js/main.js"></script>
+  <script src="js/browse.js"></script>
+</body>
+</html>
